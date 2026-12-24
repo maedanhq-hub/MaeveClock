@@ -93,7 +93,7 @@ let erasing=false,active=null,last,started=false,live=false
 const pending=new Map()
 function draw([id,mode,points]){
  ctx.globalCompositeOperation=mode?'destination-out':'source-over'
- ctx.strokeStyle='#ffa5cf';ctx.lineWidth=mode?28:14
+ ctx.strokeStyle='#ffa5cf';ctx.lineWidth=mode?84:14
  ctx.lineCap=ctx.lineJoin='round';ctx.beginPath()
  for(let i=0;i<points.length;i+=2)ctx.lineTo(points[i]*1800,points[i+1]*1800)
  if(points.length===2)ctx.lineTo(points[0]*1800+.01,points[1]*1800)
@@ -190,4 +190,5 @@ async function weather(){
 weather()
 setInterval(weather,300000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)weather()})
+
 
